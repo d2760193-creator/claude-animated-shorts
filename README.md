@@ -25,6 +25,20 @@ Proven on **The Bridge That Fell for a Song**, a 67 s short about the 1831 Broug
 
 Claude then follows `SKILL.md`: topic and facts, then script, then voice, then the shot plan in `story.ts`, then stills, then renders. Agents check your frames against the reports and the frames, and you get the final 2K render and sound mix.
 
+## Remotion setup (already in this repo)
+This repo is a ready Remotion project, so there is nothing to install by hand beyond Node 18+ and ffmpeg.
+
+```bash
+npm install                # installs Remotion, @remotion/three, three.js, react-three-fiber, postprocessing
+npm run studio             # live preview in the browser
+npm run render:starter     # test render -> out/starter.mp4 (1080x1920, 30 fps, 3 s)
+npx remotion render src/index.ts <CompositionId> out/<name>.mp4 --codec h264
+```
+
+- Compositions are registered in `src/Root.tsx`. Put each new video in `src/videos/<name>/` (for example, copy `templates/bridge/` there as `SKILL.md` describes).
+- `src/videos/starter/` is a minimal three.js-in-Remotion scene that proves the stack works.
+- The first render downloads a headless Chrome once. On a machine that can't reach the download, pass `--browser-executable=<path to chrome>`.
+
 ## Notes
 - Set `REMOTION_TMP` to a folder on a big drive. Every Remotion bundle copies `public/` (~1.3 GB) into the temp folder.
 - Story, characters and voice should always be your own. Use the references for the look, not the content.
