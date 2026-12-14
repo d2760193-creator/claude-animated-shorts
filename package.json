@@ -1,0 +1,32 @@
+{
+  "name": "claude-animated-shorts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion project for vertical animated shorts (three.js inside Remotion).",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts",
+    "render:starter": "remotion render src/index.ts Starter out/starter.mp4 --codec h264",
+    "still:starter": "remotion still src/index.ts Starter out/starter.png --frame=45",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.2.2",
+    "@remotion/bundler": "4.0.550",
+    "@remotion/cli": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "@remotion/three": "4.0.550",
+    "postprocessing": "6.39.6",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "remotion": "4.0.550",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/three": "0.187.0",
+    "typescript": "7.0.2"
+  }
+}
